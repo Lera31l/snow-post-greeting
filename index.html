@@ -1,0 +1,44 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#041f30"><meta name="robots" content="noindex,nofollow"><title>Послание Деда Мороза • Снежная почта</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fffbef;background:#041f30;font:18px/1.53 Georgia,serif;text-align:center}main{display:flex;align-items:center;justify-content:center;min-height:100svh;max-width:1550px;margin:auto}figure{position:relative;width:min(59vw,100svh);margin:0;flex:none;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 82%,transparent)}img{display:block;width:100%;mask-image:linear-gradient(transparent,#000 5%,#000 84%,transparent)}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}section{width:min(43%,560px);padding:40px 30px 40px 0;margin-left:-3%;position:relative}small{font:700 14px/1.6 Arial;letter-spacing:3px;color:#ffda90}h1{font-size:clamp(48px,5vw,81px);line-height:1.04;font-weight:400;letter-spacing:-.04em;margin:24px 0}i{color:#ffdc95}p{margin:18px 0;text-wrap:pretty}#phrase{min-height:4.7em;font-size:clamp(18px,1.52vw,22px);max-width:420px;margin:20px auto;color:#f5eede;display:grid;place-items:center}
+button{color:#fff7e2;cursor:pointer;background:linear-gradient(#c73936,#9e1927);border:1px solid #ffc676;outline:1px solid #ffd58680;outline-offset:-5px;padding:18px 30px;font:700 18px/1.3 Arial;border-radius:60px;display:inline-flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 6px 25px #0005}button:hover{filter:brightness(1.13)}button:focus-visible{outline:3px solid #fff;outline-offset:3px}#icon{font-size:20px}.track{display:flex;align-items:center;gap:14px;max-width:340px;margin:18px auto;color:#e5ddcf;font:14px Arial;letter-spacing:.04em}input{width:100%;min-width:0;height:26px;accent-color:#ffc765;cursor:pointer}details{font-size:17px}summary{cursor:pointer;color:#f6d79e;text-underline-offset:5px;text-decoration:underline}details p{text-align:left}#motion{position:fixed;right:14px;top:14px;padding:10px 14px;background:#06233bda;border:1px solid #ffffff80;outline:none;font-size:14px;box-shadow:none}
+@media(max-width:850px){main{flex-direction:column;justify-content:flex-start;min-height:auto}figure{width:min(100%,57svh);mask-image:none}img{mask-image:linear-gradient(#000 73%,transparent 99%)}section{width:min(94%,500px);margin-top:max(-13vw,-69px);margin-left:0;padding:0 9px max(26px,env(safe-area-inset-bottom))}small{font-size:13px;letter-spacing:2px}h1{font-size:clamp(38px,10.8vw,52px);margin:9px auto}#phrase{font-size:17px;line-height:1.32;min-height:4.1em;margin:8px auto 14px}button{padding:16px 21px;font-size:17px}.track{margin:12px auto;width:90%}#motion{top:auto;bottom:10px;right:10px;font-size:13px;position:static;margin:0 auto 15px}}
+</style></head>
+<body><main><figure><img src="winter.webp" width="1254" height="1254" style="height:auto" alt="Дед Мороз зажигает золотую звезду на ёлке"><canvas aria-hidden="true"></canvas></figure>
+<section><small>✦　СНЕЖНАЯ ПОЧТА　✦</small><h1>С Новым годом,<br><i>мой друг!</i></h1>
+<p id="phrase">«Ёлка, гори!» Сундук открыт. Послушай, что произошло в мастерской.</p>
+<audio id="sound" preload="metadata" src="voice.mp3?v=2"></audio>
+<button id="play"><span id="icon" aria-hidden="true">▶</span><span id="caption">Послушать Деда Мороза</span></button>
+<div class="track"><span id="elapsed">0:00</span><input type="range" min="0" max="49" step="0.1" value="0" aria-label="Время воспроизведения"><span id="duration">0:49</span></div>
+<details><summary>Прочитать письмо</summary><p>Здравствуй, мой дорогой друг! С тобой говорит Дедушка Мороз.</p><p>Вот ведь чудо! Ещё минуту назад у нас было темным-темно.</p><p>И вдруг я слышу, как щёлкнул твой ключ! Распахнулась крышка сундука.</p><p>А из него взлетела крошечная золотая искорка.</p><p>Погляди, какая звезда зажглась на ёлке! Она сияет в твою честь.</p><p>Спасибо тебе за спасённый Новый год!</p><p>А теперь закрой глаза и загадай желание. Я подожду.</p><p>Пусть оно сбудется! С Новым годом, мой друг!</p></details></section></main>
+<button id="motion">Снег</button>
+<script>
+const lines=[[0.4, 5.6, "Здравствуй, мой дорогой друг! С тобой говорит Дедушка Мороз."], [6, 10.4, "Вот ведь чудо! Ещё минуту назад у нас было темным-темно."], [11, 17.1, "И вдруг я слышу, как щёлкнул твой ключ! Распахнулась крышка сундука."], [17.6, 22.9, "А из него взлетела крошечная золотая искорка."], [23.3, 28.7, "Погляди, какая звезда зажглась на ёлке! Она сияет в твою честь."], [29.2, 33, "Спасибо тебе за спасённый Новый год!"], [33.6, 39.2, "А теперь закрой глаза и загадай желание. Я подожду."], [43.1, 48.2, "Пусть оно сбудется! С Новым годом, мой друг!"]],q=s=>document.querySelector(s),a=q('audio'),seek=q('input'),phrase=q('#phrase'),button=q('#play')
+const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+function update(){const t=a.currentTime,d=a.duration||49;seek.max=d;seek.value=t;q('#elapsed').textContent=stamp(t);q('#duration').textContent=stamp(d)
+if(t>0){phrase.textContent=t>39.3&&t<43.1?'✦　Загадай желание　✦':(lines.filter(l=>l[0]<=t).at(-1)||lines[0])[2]}}
+function label(){q('#caption').textContent=a.ended?'Послушать ещё раз':a.paused?'Продолжить':'Пауза';q('#icon').textContent=a.paused?'▶':'Ⅱ'}
+button.onclick=async()=>{if(!a.paused){a.pause();return}if(a.ended)a.currentTime=0;try{await a.play()}catch{phrase.textContent='Не удалось включить звук. Попробуй ещё раз или открой письмо ниже.'}}
+for(let e of ['timeupdate','loadedmetadata','seeked'])a.addEventListener(e,update)
+for(let e of ['playing','pause','ended'])a.addEventListener(e,label)
+seek.oninput=()=>{a.currentTime=+seek.value;update()}
+const canvas=q('canvas'),ctx=canvas.getContext('2d'),rand=Math.random
+canvas.width=canvas.height=1000
+let moving=!matchMedia('(prefers-reduced-motion: reduce)').matches,frame
+const snow=Array.from({length:145},()=>[rand()*1000,rand()*1000,1.1+rand()*3.2,rand()*6.28])
+function glow(x,y,r,v){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,225,'+v+')');g.addColorStop(.24,'rgba(255,212,87,'+v*.78+')');g.addColorStop(1,'rgba(255,170,26,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+function paint(ms){let t=ms/1000,s=a.currentTime;ctx.clearRect(0,0,1000,1000)
+ctx.globalCompositeOperation='lighter'
+for(const [x,y] of [[748,227],[723,280],[825,261],[669,315],[793,341],[884,365],[635,419],[753,486],[864,487],[898,555],[975,625],[743,705],[807,750],[931,775],[779,802],[855,653],[777,410],[697,350],[696,588]]){
+glow(x,y,31,.45+.37*Math.sin(t*2.7+x))}
+let strength=s>22&&s<32||s>43?1:.4
+glow(760,132,110+strength*60, strength*(.72+.2*Math.cos(t*2.6)))
+for(let i=0;i<38;i++){let f=(t*.33+i/38)%1;if(s>14&&s<25)glow(657+103*f+Math.sin(9*f+i)*55,545-413*f,8,Math.sin(f*Math.PI))}
+ctx.globalCompositeOperation='source-over'
+for(let [x,y,r,p] of snow){ctx.fillStyle='rgba(255,255,255,'+(.34+.22*Math.sin(t+p))+')';ctx.beginPath();ctx.arc(x+26*Math.sin(t*.62+p),(y+t*(13+r*11))%1010-5,r,0,7);ctx.fill()}
+if(moving)frame=requestAnimationFrame(paint)}
+function toggle(){cancelAnimationFrame(frame);q('#motion').textContent=moving?'Остановить снег':'Включить снег';q('#motion').setAttribute('aria-pressed',moving);if(moving)frame=requestAnimationFrame(paint);else ctx.clearRect(0,0,1000,1000)}
+q('#motion').onclick=()=>{moving=!moving;toggle()};toggle()
+</script></body></html>
+
